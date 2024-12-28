@@ -20,10 +20,21 @@
 		<dict>
 			<key>Arguments</key>
 			<dict>
+				<key>re_pattern</key>
+				<string>https://utility\.lpadesign\.com/utility/PocketWizard%20Utility%20Installer%20[\d\.]+\.dmg</string>
+				<key>result_output_var_name</key>
+				<string>url</string>
+				<key>url</key>
+				<string>https://wiki.pocketwizard.com/index.php?title=Getting_Started</string>
+			</dict>
+			<key>Processor</key>
+			<string>URLTextSearcher</string>
+		</dict>
+		<dict>
+			<key>Arguments</key>
+			<dict>
 				<key>filename</key>
 				<string>%NAME%.dmg</string>
-				<key>url</key>
-				<string>https://utility.lpadesign.com/utility/PocketWizard%20Utility%20Installer%202.12.dmg</string>
 			</dict>
 			<key>Processor</key>
 			<string>URLDownloader</string>
@@ -42,7 +53,7 @@
 					<string>Apple Root CA</string>
 				</array>
 				<key>input_path</key>
-				<string>%pathname%/PocketWizard Utility 2.12.pkg</string>
+				<string>%pathname%/PocketWizard Utility *.pkg</string>
 			</dict>
 			<key>Processor</key>
 			<string>CodeSignatureVerifier</string>
@@ -53,7 +64,7 @@
 				<key>destination_path</key>
 				<string>%RECIPE_CACHE_DIR%/unpack</string>
 				<key>flat_pkg_path</key>
-				<string>%pathname%/PocketWizard Utility 2.12.pkg</string>
+				<string>%pathname%/PocketWizard Utility *.pkg</string>
 				<key>purge_destination</key>
 				<true/>
 			</dict>
