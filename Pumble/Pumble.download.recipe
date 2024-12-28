@@ -5,13 +5,20 @@
 	<key>Comment</key>
 	<string>Created with Recipe Robot v2.2.0 (https://github.com/homebysix/recipe-robot)</string>
 	<key>Description</key>
-	<string>Downloads the latest version of Pumble.</string>
+	<string>Downloads the latest version of Pumble.
+	
+Valid values for ARCH include:
+- "mac" (default, Intel)
+- "mac-arm" (Apple Silicon)
+</string>
 	<key>Identifier</key>
 	<string>com.github.TekTekkers.download.Pumble</string>
 	<key>Input</key>
 	<dict>
 		<key>NAME</key>
 		<string>Pumble</string>
+		<key>ARCH</key>
+		<string>mac</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>1.0.0</string>
@@ -20,10 +27,21 @@
 		<dict>
 			<key>Arguments</key>
 			<dict>
-				<key>filename</key>
-				<string>%NAME%.dmg</string>
+				<key>re_pattern</key>
+				<string>href="(https://pumble\.com/download/desktop/%ARCH%/Pumble-mac-(?P&lt;version&gt;[\d\.]+)\.dmg)"</string>
+				<key>result_output_var_name</key>
+				<string>url</string>
 				<key>url</key>
-				<string>https://pumble.com/download/desktop/mac/Pumble-mac-1.3.24.dmg</string>
+				<string>https://pumble.com/apps#desktop</string>
+			</dict>
+			<key>Processor</key>
+			<string>URLTextSearcher</string>
+		</dict>
+		<dict>
+			<key>Arguments</key>
+			<dict>
+				<key>filename</key>
+				<string>%NAME%-%version%.dmg</string>
 			</dict>
 			<key>Processor</key>
 			<string>URLDownloader</string>
