@@ -23,7 +23,7 @@
 				<key>filename</key>
 				<string>%NAME%.dmg</string>
 				<key>url</key>
-				<string>https://dl.massive.io/MASV.dmg?_ga=2.58852463.314108186.1670337489-958446595.1670337489</string>
+				<string>https://dl.massive.io/MASV.dmg</string>
 			</dict>
 			<key>Processor</key>
 			<string>URLDownloader</string>
